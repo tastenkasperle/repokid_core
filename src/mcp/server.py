@@ -27,6 +27,16 @@ def handle_request(req: Dict[str, Any]) -> Dict[str, Any]:
             }
         }
 
+    elif method in ("notifications/initialized", "initialized") or (isinstance(method, str) and method.startswith("notifications/")) or req_id is None:
+        return None
+
+    elif method == "ping":
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "result": {}
+        }
+
     elif method == "tools/list":
         return {
             "jsonrpc": "2.0",
@@ -138,8 +148,9 @@ def main() -> None:
         try:
             req = json.loads(line)
             res = handle_request(req)
-            sys.stdout.write(json.dumps(res) + "\n")
-            sys.stdout.flush()
+            if res is not None:
+                sys.stdout.write(json.dumps(res) + "\n")
+                sys.stdout.flush()
         except Exception as e:
             err_res = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(e)}}
             sys.stdout.write(json.dumps(err_res) + "\n")

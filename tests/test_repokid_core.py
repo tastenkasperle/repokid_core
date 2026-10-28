@@ -113,6 +113,14 @@ class TestRepokidCore(unittest.TestCase):
         computed = RollbackVault.compute_hash(self.sample_policy)
         self.assertEqual(rev["policy_hash"], computed)
 
+    def test_05_mcp_handshake_and_notifications(self):
+        from src.mcp.server import handle_request
+        init_res = handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
+        self.assertEqual(init_res["result"]["serverInfo"]["name"], "repokid-mcp")
+        self.assertIsNone(handle_request({"jsonrpc": "2.0", "method": "notifications/initialized"}))
+        ping_res = handle_request({"jsonrpc": "2.0", "id": 2, "method": "ping"})
+        self.assertEqual(ping_res["result"], {})
+
 
 if __name__ == "__main__":
     unittest.main()
