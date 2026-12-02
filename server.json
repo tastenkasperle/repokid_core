@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schema/server.json",
+  "name": "repokid-core",
+  "version": "1.0.0",
+  "description": "Zero-Infra Least-Privilege AWS IAM Engine & SHA-256 SQLite Rollback Vault (Stdio MCP Server).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tastenkasperle/repokid_core.git"
+  },
+  "runtime": "python",
+  "entrypoint": "src/mcp/server.py",
+  "capabilities": {
+    "tools": true
+  }
+}

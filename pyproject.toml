@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repokid-core"
+version = "1.0.0"
+authors = [
+  { name="THE HIVE // BSO", email="diamantenschmiede@proton.me" },
+]
+maintainers = [
+  { name="tastenkasperle" },
+]
+description = "Zero-Infra Least-Privilege AWS IAM Engine & SHA-256 SQLite Rollback Vault (CLI & MCP Server)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+]
+keywords = ["mcp", "mcp-server", "aws", "iam", "least-privilege", "repokid", "devsecops", "sqlite", "zero-dependency"]
+dependencies = []
+
+[project.urls]
+"Homepage" = "https://github.com/tastenkasperle/repokid_core"
+"Bug Tracker" = "https://github.com/tastenkasperle/repokid_core/issues"
+"Repository" = "https://github.com/tastenkasperle/repokid_core.git"
+
+[project.scripts]
+repokid-core = "src.cli.main:main"
+repokid-mcp = "src.mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
